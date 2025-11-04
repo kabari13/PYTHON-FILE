@@ -1,0 +1,13 @@
+def find_orfs(sequence):
+    start_codon = "ATG"
+    stop_codon = {"TAA","TAG","TGA"}
+    orfs = []
+
+    for i in range(len(sequence)-2):
+        if sequence[i:i+3]==start_codon:
+            for j in range(i+3,len(sequence)-2,3):
+                if sequence[j:j+3] in stop_codon:
+                    orfs.append((i+3,j+3))
+    return orfs
+dna="ATTTATGGGGATGTAATGGTGAATGTTTGTA"
+print(find_orfs(dna))
